@@ -996,6 +996,7 @@ const ListClients = () => {
                       {/* <th>Engaged</th> */}
                       <th>Match %</th>
                       <th>Session %</th>
+                       <th>Fancy %</th>
 
                       <th>Account Type</th>
                       {/* <th className="noExport">Actions</th> */}
@@ -1705,6 +1706,7 @@ const ListClients = () => {
                             {/* <td>{user.exposerLimit ? user.exposerLimit : 0}</td> */}
                             <td>{user.mcom}%</td>
                             <td>{user.scom}%</td>
+                            <td>{user.fancycom}%</td>
 
                             <td>{RoleName[user.role!]}</td>
                           </tr>

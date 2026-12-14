@@ -621,6 +621,12 @@ const validationSchema = Yup.object().shape({
     .min(0, "S.Comm. cannot be less than 0")
   ,
 
+   fancycom: Yup.number()
+    .typeError("Fancy.Comm. must be a number")
+    .min(0, "Fancy.Comm. cannot be less than 0")
+  ,
+
+
     matcom: Yup.number()
     .typeError("Mat.Comm. must be a number")
     .min(0, "Mat.Comm. cannot be less than 0")
@@ -686,6 +692,7 @@ const EditUser = (data: any) => {
       setValue("scom", selectedUserChild.scom);
       setValue("matcom", selectedUserChild.matcom);
       setValue("cascom", selectedUserChild.cascom);
+      setValue("fancycom", selectedUserChild.fancycom); 
 
 
       const partnership: any = selectedUserChild.partnership || {};
@@ -714,6 +721,7 @@ const EditUser = (data: any) => {
       scom: Number(formData.scom),
       matcom: Number(formData.matcom),
       cascom: Number(formData.cascom),
+      fancycom: Number(formData.fancycom),
 
       partnership: {},
     };
@@ -858,6 +866,22 @@ const EditUser = (data: any) => {
                       className="form-control"
                       {...register("scom")}
                       id="scom"
+                      type="number"
+                      min="0"
+                
+                      step="0.01"
+                    />
+                  </div>
+                </div>
+
+                  <div className="col-md-6">
+                  <div className="form-group">
+                    <label htmlFor="fancycom">Fancy Commission:</label>
+                    <p>Current:{childData.fancycom}%</p>
+                    <input
+                      className="form-control"
+                      {...register("fancycom")}
+                      id="fancycom"
                       type="number"
                       min="0"
                 

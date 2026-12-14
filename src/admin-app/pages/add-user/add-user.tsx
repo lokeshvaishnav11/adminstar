@@ -3025,6 +3025,15 @@ const AddUser = () => {
 
 
 
+    if (Number(data.fancycom) > 4 || Number(data.fancycom) < 0) {
+
+      toast.error("Fancy commission must be between 0 and 2");
+
+      return;
+
+    }
+
+
     setLoading(true);
 
 
@@ -4306,6 +4315,33 @@ const AddUser = () => {
                             min="0"
 
                             max="4.5"
+
+                            step="0.01"
+
+                            // required
+
+                            type="number"
+
+                          />
+
+
+                          <label htmlFor="fancycom">Fancy Commision</label>
+
+                          <input
+
+                            className="form-control"
+
+                            placeholder="Fancy Comm Limit"
+
+                            {...register("fancycom")}
+
+                            id="fancycom"
+
+                            defaultValue={0}
+
+                            min="0"
+
+                            max="4"
 
                             step="0.01"
 

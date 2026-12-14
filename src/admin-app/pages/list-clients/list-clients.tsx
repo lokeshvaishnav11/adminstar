@@ -1093,6 +1093,7 @@ const ListClients = () => {
                       <> <th className="text-center">Match %</th>
                         <th className="text-center">Casino %</th>
                         <th className="text-center">Session %</th>
+                        <th className="text-center">Fancy %</th>
                         <th className="text-center">Matka %</th> </>
 
                       {/* <th>Account Type</th> */}
@@ -1134,6 +1135,7 @@ const ListClients = () => {
                       <th></th>
 
                       <th></th>
+                       <th></th>
                       <th className="noExport"></th>
                     </tr>
                     {/* ?.slice() // create a shallow copy to avoid mutating original */}
@@ -1819,6 +1821,7 @@ Client Link: https://star-99.com`
                             <><td className="text-center">{user.mcom}%</td>
                               <td className="text-center">{user?.cascom || 0}%</td>
                               <td className="text-center">{user.scom}%</td>
+                               <td className="text-center">{user.fancycom}%</td>
                               <td className="text-center">{user.matcom}%</td></>
 
                             {/* <td>{RoleName[user.role!]}</td> */}
