@@ -16,9 +16,8 @@ import sportsService from "../../../services/sports.service";
 
 // const isMobile = true
 type FancyBallTypes = {
-  blank: LFancy[];
-  ballRun: LFancy[];
-  overBallNo: LFancy[];
+  session: LFancy[];
+  fancy: LFancy[];
   [key: string]: LFancy[];
 };
 
@@ -64,8 +63,7 @@ class Fancy extends React.Component<
     this.state = {
       matchId: props.matchId,
       fancies: typesFancy,
-      // fancyUpdate: updateFancy,
-      fancyUpdate: typesFancy,
+      fancyUpdate: updateFancy,
     };
   }
 
@@ -267,13 +265,13 @@ class Fancy extends React.Component<
 
   suspendedFancy = () => {
     //console.log("hellow world hahahahha");
+    if (!this.props.socketUser) return;
     this.props.socketUser.on("suspendedFancy", (data: any) => {
       const fancy: any = data.fancy;
       const type: any = data.type;
       //console.log("this is suspendedFancy socket ", fancy, type);
-      const fancies = [
-        ...this.state.fancies[this.FancyBallTypes(fancy.fancyName)],
-      ];
+      const category = this.FancyBallTypes(fancy.fancyName);
+      const fancies = [...(this.state.fancies[category] || [])];
 
       const fanciesIndex = fancies.findIndex(
         (f) => f.marketId == fancy.marketId && f.matchId == fancy.matchId
@@ -287,7 +285,7 @@ class Fancy extends React.Component<
           fancies[fanciesIndex].active = fancy.active;
         }
         this.setState({
-          fancies: { ...this.state.fancies, [type]: fancies },
+          fancies: { ...this.state.fancies, [category]: fancies },
           fancyUpdate: this.state.fancyUpdate,
         });
       }
@@ -299,21 +297,11 @@ class Fancy extends React.Component<
     clearInterval(this.interval);
   }
 
-  FancyBallTypes(fancyName: string) {
-    let type = "blank";
-    if (fancyName) {
-      if (fancyName.includes(" ball run ")) {
-        type = "ballRun";
-      }
-      if (
-        /^Only/.test(fancyName) ||
-        fancyName.includes(" ball No ") //||
-        //fancyName.includes(' over run ')
-      ) {
-        type = "overBallNo";
-      }
-    }
-    return type;
+  FancyBallTypes(fancyName: string): "session" | "fancy" {
+    const name = String(fancyName || "").trim().toLowerCase();
+    return /\bover\s+run\b/i.test(name) && !/\bonly\b/i.test(name)
+      ? "session"
+      : "fancy";
   }
 
   onFancyType = (type: string) => {
@@ -364,9 +352,8 @@ class Fancy extends React.Component<
             isMobile ? "bg-theme text-dark" : " text-dark"
           } country-name box-6`}
         >
-          {isMobile ? title : ""}
           <p style={{ fontSize: "18px", backgroundColor: "#0d2c54",color:"white" }}>
-            Session
+            {title}
           </p>
         </div>
         <div
@@ -436,11 +423,11 @@ class Fancy extends React.Component<
                 </div>
               )}
 
-              {fancies && (
+              {fancies?.session?.length > 0 && (
                 <>
-                  {this.fancyheader("")}
+                  {this.fancyheader("Session")}
                   <FancyList
-                    fancies={fancies.blank}
+                    fancies={fancies.session}
                     fancyUpdate={fancyUpdate}
                   />
                 </>
@@ -451,39 +438,13 @@ class Fancy extends React.Component<
             className={`${clsgrid}`}
             style={{ padding: isMobile ? "0px" : "" }}
           >
-            {fancies?.overBallNo?.length > 0 && (
+            {fancies?.fancy?.length > 0 && (
               <div>
-                {!isMobile && (
-                  <div className="market-title mt-1">
-                    {/* Over by Over Session Market */}
-                  </div>
-                )}
-                {/* {this.fancyheader("Over by Over Session Market")} */}
-                {/* Over by over session here*/}
-                {fancies && (
-                  <FancyList
-                    fancies={fancies.overBallNo}
-                    fancyUpdate={fancyUpdate}
-                  />
-                )}
-              </div>
-            )}
-            {fancies?.ballRun?.length > 0 && (
-              <div>
-                {!isMobile && (
-                  <div className="market-title mt-1">
-                    {/* Ball by Ball Session Market */}
-                  </div>
-                )}
-                {/* {this.fancyheader("Ball by Ball Session Market")} */}
-
-                {/* Ball by Ball Session here*/}
-                {fancies && (
-                  <FancyList
-                    fancies={fancies.ballRun}
-                    fancyUpdate={fancyUpdate}
-                  />
-                )}
+                {this.fancyheader("Fancy")}
+                <FancyList
+                  fancies={fancies.fancy}
+                  fancyUpdate={fancyUpdate}
+                />
               </div>
             )}
           </div>
@@ -502,277 +463,3 @@ const actionCreators = {
   setRules,
 };
 export default connect(mapStateToProps, actionCreators)(Fancy);
-
-// /* eslint-disable */
-// import React, { MouseEvent } from 'react'
-// import LFancy from '../../../models/LFancy'
-// import { FancyType, IFancy } from '../../../models/IFancy'
-// import { SocketContext } from '../../../context/webSocket'
-// import { FancyList } from './fancy/fancy-list'
-// import { isMobile } from 'react-device-detect'
-// import { connect } from 'react-redux'
-// import { selectFancyType, setFancyType } from '../../../redux/actions/bet/betSlice'
-// import { store } from '../../../redux/store'
-// import { setRules } from '../../../redux/actions/common/commonSlice'
-// import sportsService from '../../../services/sports.service'
-
-// type FancyBallTypes = {
-//   blank: LFancy[]
-//   ballRun: LFancy[]
-//   overBallNo: LFancy[]
-//   [key: string]: LFancy[]
-// }
-
-// class Fancy extends React.Component<
-//   {
-//     fancies: LFancy[]
-//     matchId: string
-//     fancyType: string
-//     setRules: (data: { open: boolean; type: string }) => void
-//     socketUser: any
-//   },
-//   {
-//     fancies: FancyBallTypes
-//     matchId: string
-//     fancyUpdate: Record<string, IFancy>
-//   }
-// > {
-//   static contextType = SocketContext
-//   context!: React.ContextType<typeof SocketContext>
-
-//   interval: any
-
-//   constructor(props: any) {
-//     super(props)
-
-//     const typesFancy: FancyBallTypes = {
-//       blank: [],
-//       ballRun: [],
-//       overBallNo: [],
-//     }
-
-//     props.fancies
-//       .sort((a: any, b: any) => a.sr_no - b.sr_no)
-//       .forEach((fancy: LFancy) => {
-//         const type = this.FancyBallTypes(fancy.fancyName)
-//         typesFancy[type].push(fancy)
-//       })
-
-//     this.state = {
-//       matchId: props.matchId,
-//       fancies: typesFancy,
-//       fancyUpdate: {},
-//     }
-//   }
-
-//   componentDidMount(): void {
-//     this.socketEvents()
-//   }
-
-//   componentDidUpdate(prevProps: any): void {
-//     if (prevProps.matchId !== this.props.matchId) {
-//       this.leaveSocketEvents()
-//       this.socketEvents()
-//       clearInterval(this.interval)
-//     }
-
-//     if (prevProps.fancies !== this.props.fancies) {
-//       const typesFancy: FancyBallTypes = {
-//         blank: [],
-//         ballRun: [],
-//         overBallNo: [],
-//       }
-
-//       this.props.fancies.forEach((fancy: LFancy) => {
-//         const type = this.FancyBallTypes(fancy.fancyName)
-//         typesFancy[type].push(fancy)
-//       })
-
-//       this.setState({ fancies: typesFancy })
-//     }
-//   }
-
-//   componentWillUnmount(): void {
-//     this.leaveSocketEvents()
-//     clearInterval(this.interval)
-//   }
-
-//   socketEvents = () => {
-//     this.context.socket.emit('joinRoom', this.props.matchId)
-
-//     if (this.props.socketUser) {
-//       this.props.socketUser.emit('joinRoomMatchIdWUserId', this.props.matchId)
-//     }
-
-//     this.getFancySockets()
-//     this.addNewFancy()
-//     this.removeFancy()
-//     this.suspendedFancy()
-//   }
-
-//   leaveSocketEvents = () => {
-//     this.context.socket.off('addNewFancy')
-//     this.context.socket.off('removeFancy')
-//     this.context.socket.off('getFancyData')
-//     this.context.socket.off('suspendedFancy')
-//     this.context.socket.emit('leaveRoom', this.props.matchId)
-//   }
-
-//   // 🔥 FancyData API (SOURCE OF TRUTH)
-//   getFancySockets() {
-//     const handler = () => {
-//       sportsService.fancyData(+this.props.matchId).then(({ data }) => {
-//         const fancyMap = data.data.reduce(
-//           (acc: Record<string, IFancy>, fancy: IFancy) => {
-//             acc[fancy.SelectionId] = fancy
-//             return acc
-//           },
-//           {},
-//         )
-
-//         this.setState({ fancyUpdate: fancyMap })
-//       })
-//     }
-
-//     this.interval = setInterval(handler, 200)
-//   }
-
-//   // 🔥 FILTER – only props fancy + fancyData common
-//   filterFancies = (list: LFancy[] = []) => {
-//     const { fancyUpdate } = this.state
-//     return list.filter((f) => fancyUpdate[f.marketId])
-//   }
-
-//   addNewFancy = () => {
-//     if (!this.props.socketUser) return
-
-//     this.props.socketUser.on('addNewFancy', ({ newFancy }: any) => {
-//       const type = this.FancyBallTypes(newFancy.fancyName)
-
-//       this.setState((prev) => ({
-//         fancies: {
-//           ...prev.fancies,
-//           [type]: [...prev.fancies[type], newFancy].sort(
-//             (a: any, b: any) => a.sr_no - b.sr_no,
-//           ),
-//         },
-//       }))
-//     })
-//   }
-
-//   removeFancy = () => {
-//     if (!this.props.socketUser) return
-
-//     this.props.socketUser.on('removeFancy', (fancy: any) => {
-//       const updatedFancies: FancyBallTypes = { ...this.state.fancies }
-
-//       Object.keys(updatedFancies).forEach((type) => {
-//         updatedFancies[type] = updatedFancies[type].filter(
-//           (f) => f.marketId !== fancy.marketId,
-//         )
-//       })
-
-//       const fancyUpdate = { ...this.state.fancyUpdate }
-//       delete fancyUpdate[fancy.marketId]
-
-//       this.setState({ fancies: updatedFancies, fancyUpdate })
-//     })
-//   }
-
-//   suspendedFancy = () => {
-//     if (!this.props.socketUser) return
-
-//     this.props.socketUser.on('suspendedFancy', ({ fancy, type }: any) => {
-//       const group = this.FancyBallTypes(fancy.fancyName)
-//       const fancies = [...this.state.fancies[group]]
-
-//       const index = fancies.findIndex(
-//         (f) => f.marketId === fancy.marketId,
-//       )
-
-//       if (index !== -1) {
-//         fancies[index] = { ...fancies[index], ...fancy }
-
-//         this.setState({
-//           fancies: { ...this.state.fancies, [group]: fancies },
-//         })
-//       }
-//     })
-//   }
-
-//   FancyBallTypes(fancyName: string) {
-//     if (!fancyName) return 'blank'
-
-//     if (fancyName.includes(' ball run ')) return 'ballRun'
-//     if (/^Only/.test(fancyName) || fancyName.includes(' ball No '))
-//       return 'overBallNo'
-
-//     return 'blank'
-//   }
-
-//   fancyheader = (title: string) => (
-//     <div className='table-header text-dark'>
-//       <div className='box-6 float-left'>
-//         {isMobile ? title : 'Session'}
-//       </div>
-//       <div className='box-1 float-left text-center'>
-//         <b>NOT</b>
-//       </div>
-//       <div className='box-1 float-left text-center'>
-//         <b>YES</b>
-//       </div>
-//     </div>
-//   )
-
-//   render(): React.ReactNode {
-//     const { fancies, fancyUpdate } = this.state
-
-//     const blank = this.filterFancies(fancies.blank)
-//     const overBallNo = this.filterFancies(fancies.overBallNo)
-//     const ballRun = this.filterFancies(fancies.ballRun)
-
-//     return (
-//       <>
-//         <div className='fancy-market row'>
-//           <div className='col-12'>
-//             {blank.length > 0 && (
-//               <>
-//                 {this.fancyheader('')}
-//                 <FancyList fancies={blank} fancyUpdate={fancyUpdate} />
-//               </>
-//             )}
-
-//             {overBallNo.length > 0 && (
-//               <>
-//                 {this.fancyheader('Over by Over')}
-//                 <FancyList
-//                   fancies={overBallNo}
-//                   fancyUpdate={fancyUpdate}
-//                 />
-//               </>
-//             )}
-
-//             {ballRun.length > 0 && (
-//               <>
-//                 {this.fancyheader('Ball by Ball')}
-//                 <FancyList
-//                   fancies={ballRun}
-//                   fancyUpdate={fancyUpdate}
-//                 />
-//               </>
-//             )}
-//           </div>
-//         </div>
-//       </>
-//     )
-//   }
-// }
-
-// const mapStateToProps = (state: any) => ({
-//   fancyType: state.betReducer.fancyType,
-// })
-
-// export default connect(mapStateToProps, {
-//   selectFancyType,
-//   setRules,
-// })(Fancy)
