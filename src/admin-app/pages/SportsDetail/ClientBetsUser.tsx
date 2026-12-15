@@ -1050,7 +1050,7 @@ const ClientBetsUser = () => {
                           >
                             Total
                           </th>
-                           {userState?.user?.comm && (
+                           { (
                             <>
                               <th
                                 className="navbar-bet99 text-dark pt-2 pb-2 small sorting_disabled"
@@ -1172,7 +1172,7 @@ const ClientBetsUser = () => {
                                 </span>
                               </td>
 
-                              {userState?.user?.comm && (
+                              { (
                                 <>
                                   <td className="ng-scope">
                                     <span className="text-danger">
@@ -1320,7 +1320,7 @@ const ClientBetsUser = () => {
                       <th className="navbar-bet99 text-dark pt-1 pb-1 small">
                         Total
                       </th>
-                         {userState?.user?.comm && (
+                         { (
                         <>
                           <th className="navbar-bet99 text-dark pt-1 pb-1 small">
                             M.Com
@@ -1385,7 +1385,7 @@ const ClientBetsUser = () => {
                           )}
                         </span>
                       </td>
-                         {userState?.user?.comm && (
+                         { (
                         <>
                           <td className="pt-1 pb-1">
                             <span

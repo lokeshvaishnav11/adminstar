@@ -2849,7 +2849,7 @@ const logoutUser = (e: any) => {
                           </CustomLink>
                         </li>
 
-                        {userState?.user?.role === "dl" && userState?.user?.comm ? (
+                        {userState?.user?.role === "dl"  ? (
                           <li>
                             <CustomLink
                               //  onClick={() => setDropdownOpen3(!dropdownOpen3)}

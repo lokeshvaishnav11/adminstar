@@ -160,13 +160,13 @@ const AllReport = () => {
         <div className="ar-scroll">
           <table className="ar-table"><thead><tr>
             <th>Client</th><th>Match (+/-)</th><th>Session (+/-)</th><th>Matka (+/-)</th><th>Total</th>
-            {showCommission && <><th>M.Com</th><th>S.Com</th><th>MT.Com</th><th>T.Com</th></>}
+            { <><th>M.Com</th><th>S.Com</th><th>MT.Com</th><th>T.Com</th></>}
             <th>G. Total</th><th>UP/Down Share</th><th>Balance</th><th>Action</th>
           </tr></thead><tbody>
             {filteredLedgerData.map((row, index) => <tr key={`${row.client}-${index}`}>
               <td><div className="ar-client"><span className="ar-avatar">{row.client?.charAt(0)?.toUpperCase() || "C"}</span><div><strong>{row.client}</strong><small>{row.cname}</small></div></div></td>
               <td>{showNumber(row.match)}</td><td>{showNumber(row.session)}</td><td>{showNumber(row.matka)}</td><td>{showNumber(row.totall)}</td>
-              {showCommission && <><td className="ar-commission">{money(row.mCom)}</td><td className="ar-commission">{money(row.sCom)}</td><td className="ar-commission">{money(row.mtCom)}</td><td className="ar-commission">{money(row.tCom)}</td></>}
+              {  <><td className="ar-commission">{money(row.mCom)}</td><td className="ar-commission">{money(row.sCom)}</td><td className="ar-commission">{money(row.mtCom)}</td><td className="ar-commission">{money(row.tCom)}</td></>}
               <td>{showNumber(row.gTotal)}</td><td>{showNumber(isDl ? row.gTotal : row.upDownShare)}</td><td>{showNumber(isDl ? row.gTotal : row.balance, "ar-strong")}</td>
               <td><button type="button" className="ar-view" onClick={() => setSelectedUser(row.client)}>View</button></td>
             </tr>)}
@@ -178,11 +178,11 @@ const AllReport = () => {
 
       <section className="ar-totals-panel"><h2>Report Totals</h2><div className="ar-totals-scroll"><table className="ar-totals-table"><thead><tr>
         <th>Match (+/-)</th><th>Session (+/-)</th><th>Total</th>
-        {showCommission && <><th>M.Com</th><th>S.Com</th><th>MT.Com</th><th>T.Com</th></>}
+        { <><th>M.Com</th><th>S.Com</th><th>MT.Com</th><th>T.Com</th></>}
         <th>G. Total</th><th>UP/Down</th><th>Final</th>
       </tr></thead><tbody><tr>
         <td>{showNumber(ledgerTotal.match)}</td><td>{showNumber(ledgerTotal.session)}</td><td>{showNumber(ledgerTotal.match + ledgerTotal.session)}</td>
-        {showCommission && <><td className="ar-commission">{money(ledgerTotal.mCom)}</td><td className="ar-commission">{money(ledgerTotal.sCom)}</td><td className="ar-commission">{money(ledgerTotal.mtCom)}</td><td className="ar-commission">{money(ledgerTotal.tCom)}</td></>}
+        { <><td className="ar-commission">{money(ledgerTotal.mCom)}</td><td className="ar-commission">{money(ledgerTotal.sCom)}</td><td className="ar-commission">{money(ledgerTotal.mtCom)}</td><td className="ar-commission">{money(ledgerTotal.tCom)}</td></>}
         <td>{showNumber(ledgerTotal.gTotal)}</td><td>{showNumber(ledgerTotal.upDownShare)}</td><td>{showNumber(ledgerTotal.balance, "ar-strong")}</td>
       </tr></tbody></table></div></section>
 
