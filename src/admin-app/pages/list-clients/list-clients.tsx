@@ -1626,11 +1626,11 @@ const ListClients = () => {
                             </td>
 
                             {/* <td></td> */}
-                            <td>
-                              <a
-                                href={`https://wa.me/?text=${encodeURIComponent(
-                                  user.username?.startsWith("C")
-                                    ? `Login Details:
+                         <td>
+  <a
+    href={`https://wa.me/?text=${encodeURIComponent(
+      user.username?.startsWith("C")
+        ? `Login Details:
 Username: ${user.username || "N/A"}
 Password: ${user.password}
 Amount: ${mainBalanceUser(user).toFixed(2)}
@@ -1638,7 +1638,7 @@ Amount: ${mainBalanceUser(user).toFixed(2)}
 Name: ${user.code || "N/A"}
 
 Client Link: https://star-99.com`
-                                    : `Login Details:
+        : `Login Details:
 Username: ${user.username || "N/A"}
 Password: ${user.password}
 Amount: ${mainBalanceUser(user).toFixed(2)}
@@ -1647,28 +1647,39 @@ Name: ${user.code || "N/A"}
 
 Admin Link: https://admin.star-99.com/
 Client Link: https://star-99.com`
-                                )}`}
+    )}`}
+    onClick={(e) => {
+      const url = new URL(e.currentTarget.href);
+      const details = url.searchParams.get("text") || "";
 
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                title="Share on WhatsApp"
-                                style={{
-                                  display: "inline-flex",
-                                  alignItems: "center",
-                                }}
-                              >
-                                <img
-                                  src="https://upload.wikimedia.org/wikipedia/commons/5/5e/WhatsApp_icon.png"
-                                  alt="WhatsApp"
-                                  style={{
-                                    width: "20px",
-                                    height: "20px",
-                                    objectFit: "contain",
-                                    cursor: "pointer",
-                                  }}
-                                />
-                              </a>
-                            </td>
+      navigator.clipboard.writeText(details)
+        .then(() => {
+          console.log("Login details copied successfully");
+        })
+        .catch((err) => {
+          console.error("Copy failed:", err);
+        });
+    }}
+    target="_blank"
+    rel="noopener noreferrer"
+    title="Copy Details & Share on WhatsApp"
+    style={{
+      display: "inline-flex",
+      alignItems: "center",
+    }}
+  >
+    <img
+      src="https://upload.wikimedia.org/wikipedia/commons/5/5e/WhatsApp_icon.png"
+      alt="WhatsApp"
+      style={{
+        width: "20px",
+        height: "20px",
+        objectFit: "contain",
+        cursor: "pointer",
+      }}
+    />
+  </a>
+</td>
                             <td>
                               {urole === "dl" ||
                                 urole === "mdl" ||
